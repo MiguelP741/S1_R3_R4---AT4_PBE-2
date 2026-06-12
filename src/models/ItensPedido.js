@@ -18,35 +18,37 @@ export class ItenPedido {
     get id() {
         return this.#id
     }
-    get pedidoId() {
-        return this.#pedidoId
-    }
-    get produtoId() {
-        return this.#produtoId
-    }
-    get quantidade() {
-        return this.#quantidade
-    }
-    get valorItem() {
-        return this.#valorItem
-    }
-
-    // SETTERS
     set id(value) {
         this.#validarId(value);
         this.#id = value;
     }
-    set pedidoId(value) {
+
+    get idPedido() {
+        return this.#pedidoId
+    }
+    set idPedido(value) {
         this.#validarPedidoId(value);
         this.#pedidoId = value;
+    }
+
+    get produtoId() {
+        return this.#produtoId
     }
     set produtoId(value) {
         this.#validarProdutoId(value);
         this.#produtoId = value;
     }
+
+    get quantidade() {
+        return this.#quantidade
+    }
     set quantidade(value) {
         this.#validarQuantidade(value)
         this.#quantidade = value;
+    }
+
+    get valorItem() {
+        return this.#valorItem
     }
     set valorItem(value) {
         this.#validarValorItem(value)
@@ -81,15 +83,15 @@ export class ItenPedido {
     }
     static calcularSubTotalItens(itens) {
         return (itens.reduce(
-            (total, item) => total+(item.valorItem * item.quantidade), 0
+            (total, item) => total + (item.valorItem * item.quantidade), 0
         ));
     }
 
     // DESIGN PATERS
     static criar(dados) {
-        return new ItenPedido(dados.pedidoId, dados.produtoId, dados.quantidade, dados.valorItem, null, null);
+        return new ItenPedido(dados.idPedido, dados.produtoId, dados.quantidade, dados.valorItem, null, null);
     }
     static editar(dados, id) {
-        return new ItenPedido(dados.produtoId, dados.quantidade, dados.valorItem, id, dados.pedidoId);
+        return new ItenPedido(dados.idPedido, dados.produtoId, dados.quantidade, dados.valorItem, id);
     }
 }

@@ -1,5 +1,5 @@
 export const statusPed = {
     ABERTO: 'Aberto',
-    FINALIZADO: 'Finalizado',
+    FINALIZADO: 'Fechado',
     PENDENTE: 'Pendente'
 }

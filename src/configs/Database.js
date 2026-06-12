@@ -15,7 +15,7 @@ class Database {
             database: process.env.DB_DATABASE,
             port: process.env.DB_PORT,
             waitForConnections: true,
-            conectionLimit: 100,
+            connectionLimit: 100,
             queueLimit: 0
         });
     }
